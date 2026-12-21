@@ -319,9 +319,8 @@
               <div class="ship">
                 <h3>Send their gift to</h3>
                 <address id="kidAddr"></address>
-                <p class="pending" id="kidPending" hidden>They haven't added their January address yet. Check back soon.</p>
+                <p class="pending" id="kidPending" hidden>They haven't added their January address yet.</p>
               </div>
-              <p class="secret">Shh. Keep it secret until the big reveal.</p>
             </div>
           </div>
         </div></div>
@@ -466,11 +465,11 @@ function renderHome() {
     $("kidName").textContent = "Not drawn yet";
     $("kidAddr").hidden = true;
     $("kidPending").hidden = false;
-    $("kidPending").textContent = "Santa hasn't drawn names yet. Check back soon.";
+    $("kidPending").textContent = "Santa hasn't drawn names yet.";
   }
   let seen = false;
   try { seen = localStorage.getItem("ss_seen") === "1"; } catch (e) {}
-  if (seen && me.kid) { setRevealed(false); $("kidSub").textContent = "You've unwrapped it. Tap to see again"; }
+  if (seen && me.kid) { saveKid(); setRevealed(false); $("kidSub").textContent = "You've unwrapped it. Tap to see again"; }
   $("openNote").href = "note.html" + location.search;
   show("vHome");
   if (location.hash === "#reveal") {
@@ -487,6 +486,9 @@ function toggle(block) {
 }
 $("bKid").querySelector(".block-head").addEventListener("click", () => toggle($("bKid")));
 
+// Remember the santa-kid on this device so the note page can show "Send your gift to X" even offline.
+function saveKid() { try { if (me && me.kid) localStorage.setItem("ss_kid", JSON.stringify(me.kid)); } catch (e) {} }
+
 function setRevealed(animate) {
   const g = $("gift");
   if (!animate) { g.hidden = true; $("tap").hidden = true; $("reveal").classList.add("show"); return; }
@@ -496,6 +498,7 @@ function setRevealed(animate) {
     setTimeout(() => { g.hidden = true; $("tap").hidden = true; $("reveal").classList.add("show"); }, 650);
   }, 600);
   try { localStorage.setItem("ss_seen", "1"); } catch (e) {}
+  saveKid();
 }
 $("gift").addEventListener("click", () => { if (!$("gift").classList.contains("open")) setRevealed(true); });
 
