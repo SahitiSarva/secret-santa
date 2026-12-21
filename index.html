@@ -88,7 +88,7 @@
     font-size: 1.55rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em;
   }
   .hint { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
-  .hello-img { display: block; width: min(100%, 300px); height: auto; margin: 0 0 20px; box-shadow: 0 16px 34px -18px rgba(0,0,0,.6); }
+  .kid-img { display: block; width: min(100%, 280px); height: auto; margin: 14px auto 6px; box-shadow: 0 16px 34px -18px rgba(0,0,0,.6); }
   .hello { color: #3b1a08; font-family: var(--display); font-size: 1.5rem; margin: 0 0 14px; }
 
   /* Form */
@@ -278,7 +278,6 @@
   <!-- Home -->
   <section id="vHome" hidden>
     <p class="hello" id="hello">Hi!</p>
-    <img class="hello-img" id="helloImg" alt="" hidden>
 
     <div class="block" id="bLetter">
       <a class="block-head" id="openNote" href="note.html">
@@ -312,6 +311,7 @@
             <div class="reveal" id="reveal" aria-live="polite">
               <p class="label">Your santa-kid is</p>
               <p class="kidname" id="kidName"></p>
+              <img class="kid-img" id="kidImg" alt="" hidden>
               <div class="ship">
                 <h3>Send their gift to</h3>
                 <address id="kidAddr"></address>
@@ -366,7 +366,7 @@ const DEMO = !CONFIG.endpoint || DEMO_MODE !== null;
 const demoState = {
   name: new URLSearchParams(location.search).get("as") || "Priya Reddy",
   addressObj: DEMO_MODE === "home" ? { street: "12 Main St", apt: "", city: "Austin", state: "TX", postal: "78701", country: "USA", phone: "" } : null,
-  kid: { name: "Sam Varma", address: "12 Lotus Lane, Apt 3\nHyderabad, Telangana 500034\nIndia" }
+  kid: { name: (new URLSearchParams(location.search).get("kid") || "Sam") + " Varma", address: "12 Lotus Lane, Apt 3\nHyderabad, Telangana 500034\nIndia" }
 };
 
 let me = null;
@@ -449,17 +449,20 @@ function openAddress(editing) {
 function renderHome() {
   const key = first(me.name).toLowerCase();
   $("hello").textContent = GREETINGS[key] || `Hi ${first(me.name)}`;
-  const pic = $("helloImg");
-  if (GREETINGS[key]) { pic.onerror = () => { pic.hidden = true; }; pic.src = `people/${key}.jpg`; pic.hidden = false; }
-  else pic.hidden = true;
   if (me.kid) {
     $("kidName").textContent = me.kid.name;
+    const kimg = $("kidImg"), kkey = first(me.kid.name).toLowerCase();
+    kimg.hidden = true;
+    kimg.onload = () => { kimg.hidden = false; };
+    kimg.onerror = () => { kimg.hidden = true; };
+    kimg.src = `people/${kkey}.jpg`;
     const hasAddr = !!(me.kid.address && me.kid.address.trim());
     $("kidAddr").textContent = hasAddr ? me.kid.address : "";
     $("kidAddr").hidden = !hasAddr;
     $("kidPending").hidden = hasAddr;
   } else {
     $("kidName").textContent = "Not drawn yet";
+    $("kidImg").hidden = true;
     $("kidAddr").hidden = true;
     $("kidPending").hidden = false;
     $("kidPending").textContent = "Santa hasn't drawn names yet.";
