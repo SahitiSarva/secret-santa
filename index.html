@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa 2026</title>
+<meta name="description" content="Your Secret Santa 2026">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8686a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Arcane Nine";
+    src: local("Arcane Nine"), local("ArcaneNine"), url("ArcaneNine.woff2") format("woff2"), url("ArcaneNine.otf") format("opentype"), url("ArcaneNine.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --display: "Arcane Nine", "Josefin Sans", Futura, "Trebuchet MS", sans-serif;
+    --pine: #f8686a;
+    --pine-2: #9a3412;
+    --cream: #fbf5ea;
+    --paper: #fffaf1;
+    --ink: #1f2a24;
+    --muted: #66705f;
+    --line: #e6dccb;
+    --berry: #d4570f;
+    --berry-2: #b04509;
+    --gold: #f6bd2e;
+    --sprout: #86b85f;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--pine) linear-gradient(180deg, #f8686a 0%, #f55f5f 100%) fixed;
+    color: var(--ink);
+    font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  main {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto;
+    padding: calc(36px + env(safe-area-inset-top)) 18px 56px;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; z-index: 1; height: 100vh; height: 100svh; background: #f8686a;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .hero img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; display: block; }
+  .hero .scroll {
+    flex: none; padding: 6px 0 calc(12px + env(safe-area-inset-bottom));
+    display: grid; justify-items: center; gap: 2px; color: #3b1a08; text-decoration: none;
+    font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  .hero .scroll svg { width: 26px; height: 26px;  }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  #start { scroll-margin-top: 0; }
+
+  /* Header */
+  header { text-align: center; color: var(--cream); margin-bottom: 28px; }
+  .sprout { width: 46px; height: 46px; margin: 0 auto 10px; display: block; }
+  .kicker {
+    font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin: 0 0 6px; font-weight: 600;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.5rem, 11vw, 3.6rem); line-height: 1; letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .sub { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: #3b1a08; margin: 0; }
+
+  /* Cards */
+  .card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 24px 22px; box-shadow: 0 18px 40px -22px rgba(0,0,0,.55);
+  }
+  .card + .card, .block + .block { margin-top: 14px; }
+  h2 {
+    font-family: var(--display); font-weight: 500;
+    font-size: 1.55rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em;
+  }
+  .hint { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+  .hello { color: #3b1a08; font-family: var(--display); font-size: 1.5rem; margin: 0 0 14px; }
+
+  /* Form */
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 0 0 5px; }
+  .field { margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  input {
+    width: 100%; font: inherit; color: var(--ink);
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 12px 13px; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus { border-color: var(--pine-2); box-shadow: 0 0 0 3px rgba(154,52,18,.18); }
+  .opt { font-weight: 400; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; font: 600 1rem Inter, sans-serif; cursor: pointer;
+    border: 0; border-radius: 14px; padding: 14px 18px;
+    background: var(--berry); color: #fff; transition: background .15s, transform .1s;
+  }
+  .btn:hover { background: var(--berry-2); }
+  .btn:active { transform: scale(.98); }
+  .btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+  .btn.ghost { background: transparent; color: var(--pine-2); border: 1.5px solid var(--line); }
+  .btn.ghost:hover { background: #f3ebdc; }
+  .err { color: var(--berry); font-size: 0.88rem; margin: 8px 0 0; min-height: 1em; }
+  .ok { color: var(--pine-2); font-size: 0.92rem; margin: 10px 0 0; }
+
+  /* Blocks */
+  .block {
+    background: var(--cream); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 18px 40px -22px rgba(0,0,0,.55);
+  }
+  a.block-head { text-decoration: none; }
+  .block-head {
+    width: 100%; display: flex; align-items: center; gap: 14px;
+    background: none; border: 0; cursor: pointer; text-align: left;
+    padding: 20px 20px; font: inherit; color: inherit;
+  }
+  .block-head:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: var(--radius); }
+  .icon {
+    flex: none; width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center;
+  }
+  .icon svg { width: 26px; height: 26px; }
+  .icon.letter { background: #fdecb0; color: #8a5a00; }
+  .icon.addr { background: #fde0c4; color: #a84a0a; }
+  .icon.kid { background: #ffd9b8; color: #c2410c; }
+  .block-title { font-family: var(--display); font-size: 1.3rem; font-weight: 500; margin: 0; line-height: 1.2; }
+  .block-sub { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .chev { margin-left: auto; flex: none; width: 22px; height: 22px; color: var(--muted); transition: transform .3s ease; }
+  .block[data-open="true"] .chev { transform: rotate(180deg); }
+  .block-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .block[data-open="true"] .block-body { grid-template-rows: 1fr; }
+  .block-inner { overflow: hidden; }
+  .block-pad { padding: 0 20px 22px; }
+
+  /* Reveal */
+  .stage { text-align: center; padding: 6px 0 4px; }
+  .gift {
+    width: 132px; height: 132px; margin: 10px auto 6px; position: relative; cursor: pointer;
+    background: none; border: 0; padding: 0; display: block;
+  }
+  .gift:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
+  .gift .box, .gift .lid { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 8px; }
+  .gift .box { bottom: 0; width: 108px; height: 82px; background: var(--berry); }
+  .gift .lid { bottom: 78px; width: 124px; height: 28px; background: #f08a3c; transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .5s; }
+  .gift .box::after, .gift .lid::after {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 16px; transform: translateX(-50%); background: var(--gold);
+  }
+  .gift .bow { position: absolute; left: 50%; top: -18px; width: 52px; height: 24px; transform: translateX(-50%); }
+  .gift .bow::before, .gift .bow::after {
+    content: ""; position: absolute; top: 0; width: 24px; height: 22px; border: 6px solid var(--gold); border-radius: 50% 50% 50% 0;
+  }
+  .gift .bow::before { left: 0; transform: rotate(-20deg); }
+  .gift .bow::after { right: 0; transform: scaleX(-1) rotate(-20deg); }
+  .gift.wiggle { animation: wiggle .6s ease; }
+  .gift.open .lid { transform: translate(-50%, -70px) rotate(-18deg); opacity: 0; }
+  .gift.open .box { animation: sink .5s .25s ease forwards; }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); }
+    60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); }
+  }
+  @keyframes sink { to { transform: translateX(-50%) scale(.6); opacity: 0; } }
+  .tap { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+
+  .reveal { display: none; }
+  .reveal.show { display: block; animation: pop .55s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.85) translateY(8px); } to { opacity: 1; transform: none; } }
+  .reveal .label { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0; }
+  .kidname {
+    font-family: var(--display); font-weight: 700; color: var(--pine-2);
+    font-size: clamp(2.4rem, 12vw, 3.4rem); line-height: 1.05; margin: 6px 0 16px; letter-spacing: -0.02em;
+  }
+  .ship {
+    text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font-size: 0.95rem;
+  }
+  .ship h3 { margin: 0 0 4px; font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .ship address { font-style: normal; white-space: pre-line; }
+  .ship .pending { color: var(--muted); margin: 0; }
+  .secret { margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .flecks { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .fleck { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 2px; animation: fly 1s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+
+  .mine {
+    margin-top: 18px; color: #3b1a08; font-size: 0.9rem; text-align: center;
+  }
+  .mine button { background: none; border: 0; color: var(--gold); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+  .banner {
+    background: #fdf0c8; color: #6b5310; border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; margin-bottom: 16px;
+  }
+  .loading { text-align: center; color: #3b1a08; padding: 40px 0; }
+  .dots::after { content: "…"; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 1em; text-align: left; overflow: hidden; vertical-align: bottom; }
+  @keyframes dots { from { width: 0; } to { width: 1em; } }
+  footer { text-align: center; color: #5a2a0c; font-size: 0.8rem; margin-top: 34px; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<section class="hero">
+  <img src="hero.jpg?v=4" alt="Secret Santa 2026">
+  <a class="scroll" href="#start" aria-label="Scroll down">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+</section>
+<main id="start">
+  <header hidden>
+    <svg class="sprout" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 44V24" stroke="#86b85f" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M24 26C24 15 15 9 6 10c0 10 7 17 18 16Z" fill="#86b85f"/>
+      <path d="M24 22c0-9 7-14 16-13 0 8-6 14-16 13Z" fill="#a9d17f"/>
+      <circle cx="39" cy="8" r="2.2" fill="#c9a253"/>
+    </svg>
+    <h1>Secret Santa 2026</h1>
+  </header>
+
+  <div id="preview" class="banner" hidden>Preview mode: showing sample data. Paste your Apps Script URL into <code>endpoint</code> to go live.</div>
+
+  <!-- Loading -->
+  <section id="vLoading" class="loading"><span class="dots">Checking the list</span></section>
+
+  <!-- No link -->
+  <section id="vNoLink" hidden>
+    <div class="card">
+      <h2>Open your invite link</h2>
+      <p class="hint">This page opens from the link in your Secret Santa email. Can't find it? Enter your email and Santa will send it again.</p>
+      <form id="linkForm" novalidate>
+        <div class="field">
+          <label for="linkEmail">Your email</label>
+          <input id="linkEmail" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <button class="btn" type="submit">Email me my link</button>
+        <p class="err" id="linkErr" role="alert"></p>
+        <p class="ok" id="linkOk" hidden>If that email is on Santa's list, your link is on its way. Check your inbox (and spam).</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Address -->
+  <section id="vAddress" hidden>
+    <div class="card">
+      <h2 id="addrTitle">Hi there, where will you be in January 2027?</h2>
+      <p class="hint">Your Secret Santa will mail your gift here. Only they will see it.</p>
+      <form id="addrForm" novalidate>
+        <div class="field"><label for="street">Street address</label><input id="street" autocomplete="address-line1" required></div>
+        <div class="field"><label for="apt">Apt, suite, floor <span class="opt">(optional)</span></label><input id="apt" autocomplete="address-line2"></div>
+        <div class="row">
+          <div class="field"><label for="city">City</label><input id="city" autocomplete="address-level2" required></div>
+          <div class="field"><label for="state">State / region</label><input id="state" autocomplete="address-level1"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="postal">ZIP / PIN code</label><input id="postal" autocomplete="postal-code" required></div>
+          <div class="field"><label for="country">Country</label><input id="country" autocomplete="country-name" required></div>
+        </div>
+        <div class="field"><label for="phone">Phone for the courier <span class="opt">(optional)</span></label><input id="phone" type="tel" autocomplete="tel"></div>
+        <button class="btn" type="submit" id="addrBtn">Save my address</button>
+        <button class="btn ghost" type="button" id="addrCancel" hidden style="margin-top:10px">Cancel</button>
+        <p class="err" id="addrErr" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Home -->
+  <section id="vHome" hidden>
+    <p class="hello" id="hello">Hi!</p>
+
+    <div class="block" id="bLetter">
+      <a class="block-head" id="openNote" href="note.html">
+        <span class="icon letter" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        </span>
+        <span>
+          <p class="block-title">Note from Santa</p>
+          <p class="block-sub">Theme for this years gift exchange</p>
+        </span>
+        <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="block" id="bKid" data-open="false">
+      <button class="block-head" aria-expanded="false" aria-controls="kidBody">
+        <span class="icon kid" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12"/><path d="M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>
+        </span>
+        <span>
+          <p class="block-title">Open your Chitti</p>
+          <p class="block-sub" id="kidSub">Find out who you are gifting</p>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="block-body" id="kidBody">
+        <div class="block-inner"><div class="block-pad">
+          <div class="stage">
+            <div style="position:relative">
+              <button class="gift" id="gift" aria-label="Unwrap to see your santa-kid">
+                <span class="lid"><span class="bow"></span></span>
+                <span class="box"></span>
+              </button>
+              <div class="flecks" id="flecks"></div>
+            </div>
+            <p class="tap" id="tap">Tap the gift to unwrap</p>
+            <div class="reveal" id="reveal" aria-live="polite">
+              <p class="label">Your santa-kid is</p>
+              <p class="kidname" id="kidName"></p>
+              <div class="ship">
+                <h3>Send their gift to</h3>
+                <address id="kidAddr"></address>
+                <p class="pending" id="kidPending" hidden>They haven't added their January address yet. Check back soon.</p>
+              </div>
+              <p class="secret">Shh. Keep it secret until the big reveal.</p>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="block" id="bAddr">
+      <button class="block-head" id="editAddr" type="button">
+        <span class="icon addr" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </span>
+        <span>
+          <p class="block-title">Specify your address</p>
+          <p class="block-sub">Where will you be in Dec'26 &amp; Jan'27</p>
+        </span>
+        <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <footer>Premato</footer>
+</main>
+
+<script>
+/* ============ SETTINGS ============ */
+const CONFIG = {
+  // Paste your Apps Script Web app URL (ends in /exec) here.
+  endpoint: "https://script.google.com/macros/s/AKfycbzCyyiUcOstb0ybLNaWWOY4_UDCWhS-VBO5-bLFtutM9q4ZTb3XLefhgaD-qtFjzEdcUg/exec",
+
+};
+/* ================================== */
+
+// Personal greetings, matched on first name (case-insensitive). Anyone not listed gets "Hi {name}".
+const GREETINGS = {
+  laasya: "Priyamaina Lassi",
+  manasa: "Priyamaina Manasa",
+  anushka: "Nushkaluuuuuu",
+  anusha: "Dear Penny/Anusha/Baaaa",
+  neha: "Dear Neaaaaaaaa",
+  valli: "Dearest Valli Palli",
+  sahiti: "Sahityam!",
+};
+
+const $ = (id) => document.getElementById(id);
+const views = ["vLoading", "vNoLink", "vAddress", "vHome"];
+function show(id) { views.forEach(v => $(v).hidden = v !== id); }
+
+const DEMO_MODE = new URLSearchParams(location.search).get("demo");
+const DEMO = !CONFIG.endpoint || DEMO_MODE !== null;
+const demoState = {
+  name: new URLSearchParams(location.search).get("as") || "Priya Reddy",
+  addressObj: DEMO_MODE === "home" ? { street: "12 Main St", apt: "", city: "Austin", state: "TX", postal: "78701", country: "USA", phone: "" } : null,
+  kid: { name: "Sam Varma", address: "12 Lotus Lane, Apt 3\nHyderabad, Telangana 500034\nIndia" }
+};
+
+let me = null;
+let token = null;
+
+function getToken() {
+  const url = new URL(location.href);
+  const t = url.searchParams.get("t");
+  if (t) {
+    try { localStorage.setItem("ss_token", t); } catch (e) {}
+    url.searchParams.delete("t");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    return t;
+  }
+  try { return localStorage.getItem("ss_token"); } catch (e) { return null; }
+}
+
+async function api(action, params = {}, body) {
+  if (DEMO) return demoApi(action, params, body);
+  if (body) {
+    const r = await fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, ...body })
+    });
+    return r.json();
+  }
+  const q = new URLSearchParams({ action, ...params });
+  const r = await fetch(CONFIG.endpoint + "?" + q.toString());
+  return r.json();
+}
+
+async function demoApi(action, params, body) {
+  await new Promise(r => setTimeout(r, 350));
+  if (action === "me") return { ok: true, name: demoState.name, address: demoState.addressObj || null, kid: demoState.kid };
+  if (action === "save") { demoState.addressObj = body.address; return { ok: true }; }
+  if (action === "link") return { ok: true };
+  return { ok: false, error: "Unknown action" };
+}
+
+const first = (n) => (n || "").trim().split(/\s+/)[0] || "friend";
+const FIELDS = ["street", "apt", "city", "state", "postal", "country", "phone"];
+
+function formatAddr(a) {
+  if (!a) return "";
+  const l1 = [a.street, a.apt].filter(Boolean).join(", ");
+  const l2 = [a.city, [a.state, a.postal].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  return [l1, l2, a.country, a.phone ? "Phone: " + a.phone : ""].filter(Boolean).join("\n");
+}
+
+async function load() {
+  token = getToken();
+  if (DEMO) { $("preview").hidden = false; token = DEMO_MODE === "nolink" ? null : (token || "demo"); }
+  if (!token) { show("vNoLink"); return; }
+  show("vLoading");
+  try {
+    const res = await api("me", { t: token });
+    if (!res.ok) {
+      try { localStorage.removeItem("ss_token"); } catch (e) {}
+      show("vNoLink");
+      $("linkErr").textContent = "That link didn't work. Enter your email to get a fresh one.";
+      return;
+    }
+    me = res;
+    if (!me.address || !me.address.street) openAddress(false);
+    else renderHome();
+  } catch (e) {
+    $("vLoading").innerHTML = "Couldn't reach Santa's workshop. Refresh to try again.";
+  }
+}
+
+function openAddress(editing) {
+  $("addrTitle").textContent = `Hi ${first(me.name)}, where will you be in January 2027?`;
+  FIELDS.forEach(f => $(f).value = (me.address && me.address[f]) || "");
+  $("addrCancel").hidden = !editing;
+  $("addrErr").textContent = "";
+  show("vAddress");
+  if (!editing) setTimeout(() => $("street").focus(), 50);
+}
+
+function renderHome() {
+  $("hello").textContent = GREETINGS[first(me.name).toLowerCase()] || `Hi ${first(me.name)}`;
+  if (me.kid) {
+    $("kidName").textContent = me.kid.name;
+    const hasAddr = !!(me.kid.address && me.kid.address.trim());
+    $("kidAddr").textContent = hasAddr ? me.kid.address : "";
+    $("kidAddr").hidden = !hasAddr;
+    $("kidPending").hidden = hasAddr;
+  } else {
+    $("kidName").textContent = "Not drawn yet";
+    $("kidAddr").hidden = true;
+    $("kidPending").hidden = false;
+    $("kidPending").textContent = "Santa hasn't drawn names yet. Check back soon.";
+  }
+  let seen = false;
+  try { seen = localStorage.getItem("ss_seen") === "1"; } catch (e) {}
+  if (seen && me.kid) { setRevealed(false); $("kidSub").textContent = "You've unwrapped it. Tap to see again"; }
+  $("openNote").href = "note.html" + location.search;
+  show("vHome");
+  if (location.hash === "#reveal") {
+    const b = $("bKid");
+    if (b.dataset.open !== "true") toggle(b);
+    setTimeout(() => b.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+  }
+}
+
+function toggle(block) {
+  const open = block.dataset.open !== "true";
+  block.dataset.open = open;
+  block.querySelector(".block-head").setAttribute("aria-expanded", open);
+}
+$("bKid").querySelector(".block-head").addEventListener("click", () => toggle($("bKid")));
+
+function setRevealed(animate) {
+  const g = $("gift");
+  if (!animate) { g.hidden = true; $("tap").hidden = true; $("reveal").classList.add("show"); return; }
+  g.classList.add("wiggle");
+  setTimeout(() => {
+    g.classList.remove("wiggle"); g.classList.add("open"); burst();
+    setTimeout(() => { g.hidden = true; $("tap").hidden = true; $("reveal").classList.add("show"); }, 650);
+  }, 600);
+  try { localStorage.setItem("ss_seen", "1"); } catch (e) {}
+}
+$("gift").addEventListener("click", () => { if (!$("gift").classList.contains("open")) setRevealed(true); });
+
+function burst() {
+  const host = $("flecks"); const colors = ["#f6bd2e", "#d4570f", "#fbf5ea", "#9a3412"];
+  for (let i = 0; i < 26; i++) {
+    const f = document.createElement("span"); f.className = "fleck";
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90;
+    f.style.setProperty("--dx", Math.cos(a) * d + "px");
+    f.style.setProperty("--dy", Math.sin(a) * d - 30 + "px");
+    f.style.background = colors[i % colors.length];
+    f.style.animationDelay = Math.random() * 0.12 + "s";
+    host.appendChild(f); setTimeout(() => f.remove(), 1300);
+  }
+}
+
+$("addrForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = {}; FIELDS.forEach(f => a[f] = $(f).value.trim());
+  const missing = ["street", "city", "postal", "country"].filter(f => !a[f]);
+  FIELDS.forEach(f => $(f).style.borderColor = "");
+  if (missing.length) {
+    missing.forEach(f => $(f).style.borderColor = "var(--berry)");
+    $("addrErr").textContent = "Please fill in the highlighted fields.";
+    $(missing[0]).focus(); return;
+  }
+  const btn = $("addrBtn"); btn.setAttribute("aria-busy", "true"); btn.textContent = "Saving…";
+  try {
+    const res = await api("save", {}, { t: token, address: a });
+    if (!res.ok) throw new Error(res.error || "Save failed");
+    me.address = a; renderHome();
+  } catch (err) {
+    $("addrErr").textContent = "Couldn't save just now. Please try again.";
+  } finally { btn.removeAttribute("aria-busy"); btn.textContent = "Save my address"; }
+});
+FIELDS.forEach(f => $(f).addEventListener("input", () => { $(f).style.borderColor = ""; $("addrErr").textContent = ""; }));
+$("addrCancel").addEventListener("click", renderHome);
+$("editAddr").addEventListener("click", () => openAddress(true));
+
+$("linkForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("linkEmail").value.trim();
+  $("linkErr").textContent = ""; $("linkOk").hidden = true;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { $("linkErr").textContent = "Enter the email your invite was sent to."; return; }
+  const btn = e.target.querySelector("button"); btn.setAttribute("aria-busy", "true");
+  try { await api("link", { email }); $("linkOk").hidden = false; }
+  catch (err) { $("linkErr").textContent = "Couldn't reach Santa just now. Try again in a minute."; }
+  finally { btn.removeAttribute("aria-busy"); }
+});
+$("linkEmail").addEventListener("input", () => $("linkErr").textContent = "");
+
+/* Ginkgo leaves */
+(function leaves() {
+  const c = $("snow"), x = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Ginkgo: a wide, flat fan on a thin stem, with a small notch at the top.
+  const D = Math.PI / 180, R = 17, BY = 9;
+  const shape = new Path2D(), veins = new Path2D();
+  shape.moveTo(0, BY);
+  shape.arc(0, BY, R, 222 * D, 267 * D);
+  shape.lineTo(0, BY - 11);
+  shape.lineTo(Math.cos(273 * D) * R, BY + Math.sin(273 * D) * R);
+  shape.arc(0, BY, R, 273 * D, 318 * D);
+  shape.closePath();
+  for (let a = 228; a <= 312; a += 12) {
+    if (a > 264 && a < 276) continue;
+    veins.moveTo(0, BY); veins.lineTo(Math.cos(a * D) * (R - 2), BY + Math.sin(a * D) * (R - 2));
+  }
+  const stem = new Path2D(); stem.moveTo(0, BY); stem.lineTo(0, BY + 9);
+  const cols = ["#f6c62e", "#fbd84a", "#f0b429", "#ffe066"];
+  let w, h, ls = [];
+  const mk = (anywhere) => ({
+    x: Math.random() * w, y: anywhere ? Math.random() * h : -30,
+    sc: .7 + Math.random() * 1.1, vy: .5 + Math.random() * .8,
+    ph: Math.random() * 6.28, sw: .6 + Math.random() * 1.2,
+    a: Math.random() * 6.28, va: (Math.random() - .5) * .03,
+    flip: Math.random() * 6.28, vf: .02 + Math.random() * .03,
+    col: cols[(Math.random() * cols.length) | 0]
+  });
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(34, w * h / 26000));
+    ls = Array.from({ length: n }, () => mk(true));
+  }
+  function tick() {
+    x.clearRect(0, 0, w, h);
+    for (const l of ls) {
+      l.y += l.vy; l.ph += .012; l.a += l.va; l.flip += l.vf;
+      l.x += Math.sin(l.ph) * l.sw * .5;
+      if (l.y > h + 30) Object.assign(l, mk(false));
+      x.save();
+      x.translate(l.x, l.y); x.rotate(l.a + Math.sin(l.ph) * .5);
+      x.scale(l.sc * (0.35 + 0.65 * Math.abs(Math.cos(l.flip))), l.sc);
+      x.globalAlpha = .95; x.fillStyle = l.col; x.fill(shape);
+      x.lineCap = "round"; x.strokeStyle = "rgba(160,100,0,.4)"; x.lineWidth = .7; x.stroke(veins);
+      x.strokeStyle = "#c98f12"; x.lineWidth = 1.4; x.stroke(stem);
+      x.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", size); size(); tick();
+})();
+
+load();
+</script>
+</body>
+</html>

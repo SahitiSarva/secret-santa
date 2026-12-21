@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Note from Santa · Secret Santa 2026</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8686a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600;700&family=Gurajada&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Arcane Nine";
+    src: local("Arcane Nine"), local("ArcaneNine"), url("ArcaneNine.woff2") format("woff2"), url("ArcaneNine.otf") format("opentype"), url("ArcaneNine.ttf") format("truetype");
+    font-display: swap;
+  }
+  :root {
+    --display: "Arcane Nine", "Josefin Sans", "Gurajada", Futura, "Trebuchet MS", sans-serif;
+    --pink: #f8686a; --paper: #fffaf1; --ink: #3b1a08; --muted: #5a2a0c; --line: rgba(59,26,8,.22);
+    --berry: #3b1a08; --berry-2: #5a2a0c; --deep: #3b1a08; --gold: #f6bd2e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--pink) linear-gradient(180deg, #f8686a 0%, #f55f5f 100%) fixed; color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: rgba(248,104,106,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar-in { max-width: 680px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 22px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .back { color: var(--deep); text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: .02em; }
+  .back:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .mark { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  article { max-width: 680px; margin: 0 auto; padding: 44px 22px calc(40px + env(safe-area-inset-bottom)); }
+  .kicker { font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--berry); font-weight: 600; margin: 0 0 14px; }
+  h1 { font-size: clamp(2.6rem, 11vw, 4.2rem); line-height: 1.08; margin: 0 0 34px; padding-bottom: 26px; border-bottom: 1px solid var(--line); color: var(--deep); font-weight: 400; letter-spacing: 0; }
+
+  .essay p { font-size: clamp(1.12rem, 2.3vw, 1.3rem); line-height: 1.8; margin: 0 0 1.35em; }
+  .essay em { font-style: italic; }
+  .essay a { color: var(--deep); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .essay a { text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
+  .essay a:hover { background: var(--gold); }
+  .orn { text-align: center; color: var(--gold); letter-spacing: .6em; margin: 2.2em 0; font-size: 1.1rem; }
+
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2em 0 2.2em; }
+  .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 10px; box-shadow: 0 10px 22px -14px rgba(0,0,0,.6); }
+
+  .end { margin-top: 3em; padding: 34px 22px 30px; border-radius: 22px; text-align: center; background: var(--gold); color: #3b1a08; box-shadow: 0 18px 36px -22px rgba(0,0,0,.6); }
+  .end h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; line-height: 1.2; }
+  .end p { margin: 0 0 18px; font-size: 1rem; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 14px; background: #f8686a; color: #3b1a08; font: inherit; font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 12px 24px -14px rgba(0,0,0,.6); transition: transform .1s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  address { font-style: normal; white-space: pre-line; background: #fffaf1; color: var(--ink); border-radius: 14px; padding: 16px 18px; text-align: left; line-height: 1.55; display: inline-block; max-width: 100%; }
+  .loading { opacity: .6; }
+  .banner { background: #fdf0c8; color: #6b5310; font-size: .85rem; padding: 8px 14px; text-align: center; font-family: Inter, system-ui, sans-serif; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div id="preview" class="banner" hidden>Preview mode: showing sample data.</div>
+<div class="topbar"><div class="topbar-in">
+  <a class="back" id="back" href="index.html#start">&larr; Back</a>
+  <span class="mark">Secret Santa 2026</span>
+</div></div>
+
+<article>
+  <p class="kicker">A note from Santa</p>
+  <h1 id="title"></h1>
+  <div class="essay" id="essay"></div>
+
+  <section class="end" id="end" aria-live="polite"><p class="loading">&hellip;</p></section>
+</article>
+
+<script>
+const CONFIG = {
+  endpoint: "https://script.google.com/macros/s/AKfycbzCyyiUcOstb0ybLNaWWOY4_UDCWhS-VBO5-bLFtutM9q4ZTb3XLefhgaD-qtFjzEdcUg/exec",
+
+  links: [
+    { text: "Aakulu anni ralina chote, kotta chiguru kanipistundi", url: "https://www.youtube.com/watch?v=_l5El5n8qmg&list=RD_l5El5n8qmg&start_radio=1" },
+    { text: "Arundhati Roy described", url: "https://en.wikipedia.org/wiki/Mother_Mary_Comes_to_Me" },
+    { text: "Lin Manuel Miranda's song, Shiny", url: "https://www.youtube.com/watch?v=93lrosBEW-Q" },
+    { text: "hook like", url: "" },
+  ],
+
+  // Shown right under the "we look good on each other" paragraph.
+  photos: ["photo1.jpg", "photo2.jpg", "photo3.jpg"],
+
+  letter: `కొత్త చిగురు
+
+In 1997, Mastercard made an advertisement series called 'Priceless', best known by its tagline - 'There are somethings money can't buy, for everything else there is mastercard'. They advertised the use of money to get to the final priceless feeling - the look on your son's face, the look on your parents face when they become children again, or the look on your friends face when they get a surprise present.
+
+Priceless is also how Arundhati Roy described her friends response when she got a million dollars as advance money to publish God of Small Things. The friend said 'Thang God we are rich'. It's the sense of _What I have is for you, and it’s OK. We are all going to float on that raft_, she says. 
+
+Riches can look like many things, and oftentimes, it helps you survive. Be it like Roy's money or the wealth of a decorator crab. Decorator crabs, put on the human pop culture map by Lin Manuel Miranda's song, Shiny, are the fashionistas of the ocean. They pick debris from the sea and put it on themselves as a form of protection from their predators. The way they do it is almost human like - careful, intentional and with a spirit of looking beautiful. 
+
+They even have hook like hair on their bodies so they can attach things. As they grow in size, they grow more hooks, and add more decorations. Once, scientists conducted an experiment where they removed all the debris from the crab and within hours it started to put them all back on again. All of those riches are necessary for their survival. 
+
+Somewhere along the course of a human life, maybe all our riches — books, movie DVDs, mugs, art supplies, skii equipment, hiking gear, stationary, clothes — also start to feel necessary for survival. As though without them we lose some joy, some part of ourselves. Take a vow to leave the house for a day and not spend a single rupee, for example, and we start to notice our attachment to things, to accumulating riches. 
+
+Unlike the decorator crab which may actually die if it sheds, humans gain by letting go. Let go of shopping for a full year, and new clothes find their way to us the following year. Letting go of cigarettes makes room for pockets of stillness. Let go of cushy west coast life makes room for love to walk in. As Chandrabose puts it in his best work, *Aakulu anni ralina chote, kotta chiguru kanipistundi.* Let go, and make room for something new to come into your life. 
+
+Let the theme of this year's secret santa be the spirit of letting go, and let us begin by picking something dear to us and passing it on to your santa-kid. Let go of the thing, pass on the story, gain a thing, and gain a story. After all, our stories look good on each other. After all, we look good on each other. 
+
+Before the 31st of December, identify the object you want to give away and maybe write a line or two on why you want to give that away. Share that with your santa kid, and mail it to them whenever you can in 2027. `,
+
+};
+
+const $ = (id) => document.getElementById(id);
+const DEMO_MODE = new URLSearchParams(location.search).get("demo");
+const DEMO = !CONFIG.endpoint || DEMO_MODE !== null;
+const Q = location.search;
+const HOME = "index.html" + Q;
+$("back").href = HOME + "#start";
+if (DEMO) $("preview").hidden = false;
+
+/* ---- essay ---- */
+function linkify(root) {
+  CONFIG.links.filter(l => l.url).forEach(({ text, url }) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const i = node.nodeValue.indexOf(text);
+      if (i < 0 || node.parentElement.closest("a")) continue;
+      const mid = node.splitText(i); mid.splitText(text.length);
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      mid.parentNode.replaceChild(a, mid); a.appendChild(mid);
+      break;
+    }
+  });
+}
+(function renderEssay() {
+  const paras = CONFIG.letter.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  $("title").textContent = paras.shift();
+  const E = $("essay");
+  paras.forEach((p, i) => {
+    const el = document.createElement("p");
+    // _text_ and *text* become italics
+    p.split(/(_[^_]+_|\*[^*]+\*)/).forEach(part => {
+      if (/^(_[^_]+_|\*[^*]+\*)$/.test(part)) { const em = document.createElement("em"); em.textContent = part.slice(1, -1); el.appendChild(em); }
+      else el.appendChild(document.createTextNode(part));
+    });
+    linkify(el);
+    if (i === paras.length - 1) { const o = document.createElement("div"); o.className = "orn"; o.setAttribute("aria-hidden", "true"); o.textContent = "\u2766"; E.appendChild(o); }
+    E.appendChild(el);
+    if (p.includes("we look good on each other") && CONFIG.photos.length) {
+      const wrap = document.createElement("div"); wrap.className = "photos";
+      CONFIG.photos.forEach(src => { const im = document.createElement("img"); im.src = src; im.alt = ""; im.loading = "lazy"; wrap.appendChild(im); });
+      E.appendChild(wrap);
+    }
+  });
+})();
+
+/* ---- ending: reveal, or send your gift ---- */
+const demoKid = { name: "Sam Varma", address: "12 Lotus Lane, Apt 3\nHyderabad, Telangana 500034\nIndia" };
+async function getMe() {
+  if (DEMO) return { ok: true, kid: demoKid };
+  let t = null; try { t = localStorage.getItem("ss_token"); } catch (e) {}
+  if (!t) return null;
+  const r = await fetch(CONFIG.endpoint + "?" + new URLSearchParams({ action: "me", t }));
+  const j = await r.json();
+  return j.ok ? j : null;
+}
+function revealCta() {
+  const E = $("end");
+  E.innerHTML = "";
+  const a = document.createElement("a");
+  a.className = "btn"; a.href = HOME + "#reveal"; a.textContent = "Reveal your Santa Kid";
+  E.appendChild(a);
+}
+(async function ending() {
+  let seen = false; try { seen = localStorage.getItem("ss_seen") === "1"; } catch (e) {}
+  if (!seen) { revealCta(); return; }
+  let me = null; try { me = await getMe(); } catch (e) {}
+  if (!me || !me.kid) { revealCta(); return; }
+  const E = $("end"); E.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = "Send your gift to " + me.kid.name; E.appendChild(h);
+  const addr = me.kid.address && me.kid.address.trim();
+  if (addr) { const ad = document.createElement("address"); ad.textContent = me.kid.address; E.appendChild(ad); }
+  else { const p = document.createElement("p"); p.textContent = "They haven't added their January address yet. Check back soon."; E.appendChild(p); }
+})();
+</script>
+</body>
+</html>
