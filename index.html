@@ -88,6 +88,7 @@
     font-size: 1.55rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em;
   }
   .hint { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+  .hello-img { display: block; width: min(100%, 300px); height: auto; margin: 0 0 20px; box-shadow: 0 16px 34px -18px rgba(0,0,0,.6); }
   .hello { color: #3b1a08; font-family: var(--display); font-size: 1.5rem; margin: 0 0 14px; }
 
   /* Form */
@@ -277,15 +278,13 @@
   <!-- Home -->
   <section id="vHome" hidden>
     <p class="hello" id="hello">Hi!</p>
+    <img class="hello-img" id="helloImg" alt="" hidden>
 
     <div class="block" id="bLetter">
       <a class="block-head" id="openNote" href="note.html">
-        <span class="icon letter" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-        </span>
         <span>
-          <p class="block-title">Note from Santa</p>
-          <p class="block-sub">Theme for this years gift exchange</p>
+          <p class="block-title">2026 Theme</p>
+          <p class="block-sub">Em pampinchalo alochistunnava?</p>
         </span>
         <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
@@ -293,9 +292,6 @@
 
     <div class="block" id="bKid" data-open="false">
       <button class="block-head" aria-expanded="false" aria-controls="kidBody">
-        <span class="icon kid" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12"/><path d="M12 9c-2-4-6-5-6-2s4 2 6 2c2 0 6 1 6-2s-4-2-6 2"/></svg>
-        </span>
         <span>
           <p class="block-title">Open your Chitti</p>
           <p class="block-sub" id="kidSub">Find out who you are gifting</p>
@@ -329,12 +325,9 @@
 
     <div class="block" id="bAddr">
       <button class="block-head" id="editAddr" type="button">
-        <span class="icon addr" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        </span>
         <span>
-          <p class="block-title">Specify your address</p>
-          <p class="block-sub">Where will you be in Dec'26 &amp; Jan'27</p>
+          <p class="block-title">Pincode maalum?</p>
+          <p class="block-sub">Address cheppu, ee center aina courier chesta</p>
         </span>
         <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -454,7 +447,11 @@ function openAddress(editing) {
 }
 
 function renderHome() {
-  $("hello").textContent = GREETINGS[first(me.name).toLowerCase()] || `Hi ${first(me.name)}`;
+  const key = first(me.name).toLowerCase();
+  $("hello").textContent = GREETINGS[key] || `Hi ${first(me.name)}`;
+  const pic = $("helloImg");
+  if (GREETINGS[key]) { pic.onerror = () => { pic.hidden = true; }; pic.src = `people/${key}.jpg`; pic.hidden = false; }
+  else pic.hidden = true;
   if (me.kid) {
     $("kidName").textContent = me.kid.name;
     const hasAddr = !!(me.kid.address && me.kid.address.trim());
