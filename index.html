@@ -6,10 +6,10 @@
 <title>Secret Santa 2026</title>
 <meta name="description" content="Your Secret Santa 2026">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f8686a">
+<meta name="theme-color" content="#1a4446">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600;700&family=Gurajada&display=swap" rel="stylesheet">
 <style>
   @font-face {
     font-family: "Arcane Nine";
@@ -17,17 +17,17 @@
     font-display: swap;
   }
   :root {
-    --display: "Arcane Nine", "Josefin Sans", Futura, "Trebuchet MS", sans-serif;
-    --pine: #f8686a;
-    --pine-2: #9a3412;
+    --display: "Arcane Nine", "Josefin Sans", "Gurajada", Futura, "Trebuchet MS", sans-serif;
+    --pine: #1a4446;
+    --pine-2: #17484a;
     --cream: #fbf5ea;
     --paper: #fffaf1;
     --ink: #1f2a24;
     --muted: #66705f;
     --line: #e6dccb;
-    --berry: #d4570f;
-    --berry-2: #b04509;
-    --gold: #f6bd2e;
+    --berry: #1d5a56;
+    --berry-2: #154744;
+    --gold: #f8e17c;
     --sprout: #86b85f;
     --radius: 18px;
   }
@@ -35,12 +35,11 @@
   html, body { margin: 0; }
   body {
     min-height: 100vh;
-    background: var(--pine) linear-gradient(180deg, #f8686a 0%, #f55f5f 100%) fixed;
+    background: var(--pine) linear-gradient(180deg, #20494b 0%, #163c3e 100%) fixed;
     color: var(--ink);
     font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   main {
     position: relative; z-index: 1;
     max-width: 520px; margin: 0 auto;
@@ -49,13 +48,13 @@
 
   /* Hero */
   .hero {
-    position: relative; z-index: 1; height: 100vh; height: 100svh; background: #f8686a;
+    position: relative; z-index: 1; height: 100vh; height: 100svh; background: #1a4446;
     display: flex; flex-direction: column; overflow: hidden;
   }
   .hero img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; display: block; }
   .hero .scroll {
     flex: none; padding: 6px 0 calc(12px + env(safe-area-inset-bottom));
-    display: grid; justify-items: center; gap: 2px; color: #3b1a08; text-decoration: none;
+    display: grid; justify-items: center; gap: 2px; color: #f8e17c; text-decoration: none;
     font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
     animation: nudge 1.8s ease-in-out infinite;
   }
@@ -75,7 +74,7 @@
     font-size: clamp(2.5rem, 11vw, 3.6rem); line-height: 1; letter-spacing: -0.02em;
     margin: 0 0 8px;
   }
-  .sub { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: #3b1a08; margin: 0; }
+  .sub { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: #fbf5ea; margin: 0; }
 
   /* Cards */
   .card {
@@ -89,7 +88,7 @@
   }
   .hint { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
   .kid-img { display: block; width: min(100%, 280px); height: auto; margin: 14px auto 6px; box-shadow: 0 16px 34px -18px rgba(0,0,0,.6); }
-  .hello { color: #3b1a08; font-family: var(--display); font-size: 1.5rem; margin: 0 0 14px; }
+  .hello { color: #fbf5ea; font-family: var(--display); font-size: 1.5rem; margin: 0 0 14px; }
 
   /* Form */
   label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin: 0 0 5px; }
@@ -100,7 +99,7 @@
     background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
     padding: 12px 13px; outline: none; transition: border-color .15s, box-shadow .15s;
   }
-  input:focus { border-color: var(--pine-2); box-shadow: 0 0 0 3px rgba(154,52,18,.18); }
+  input:focus { border-color: var(--pine-2); box-shadow: 0 0 0 3px rgba(29,90,86,.2); }
   .opt { font-weight: 400; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -113,7 +112,7 @@
   .btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
   .btn.ghost { background: transparent; color: var(--pine-2); border: 1.5px solid var(--line); }
   .btn.ghost:hover { background: #f3ebdc; }
-  .err { color: var(--berry); font-size: 0.88rem; margin: 8px 0 0; min-height: 1em; }
+  .err { color: #b3261e; font-size: 0.88rem; margin: 8px 0 0; min-height: 1em; }
   .ok { color: var(--pine-2); font-size: 0.92rem; margin: 10px 0 0; }
 
   /* Blocks */
@@ -154,7 +153,7 @@
   .gift:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
   .gift .box, .gift .lid { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 8px; }
   .gift .box { bottom: 0; width: 108px; height: 82px; background: var(--berry); }
-  .gift .lid { bottom: 78px; width: 124px; height: 28px; background: #f08a3c; transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .5s; }
+  .gift .lid { bottom: 78px; width: 124px; height: 28px; background: #2f7a72; transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .5s; }
   .gift .box::after, .gift .lid::after {
     content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 16px; transform: translateX(-50%); background: var(--gold);
   }
@@ -182,29 +181,25 @@
     font-family: var(--display); font-weight: 700; color: var(--pine-2);
     font-size: clamp(2.4rem, 12vw, 3.4rem); line-height: 1.05; margin: 6px 0 16px; letter-spacing: -0.02em;
   }
-  .ship {
-    text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    padding: 14px 16px; font-size: 0.95rem;
-  }
-  .ship h3 { margin: 0 0 4px; font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-  .ship address { font-style: normal; white-space: pre-line; }
-  .ship .pending { color: var(--muted); margin: 0; }
+  .reveal .sendbtn { display: inline-block; margin-top: 18px; text-decoration: none; }
+  .santa-msg { white-space: pre-wrap; line-height: 1.65; font-size: 1.05rem; color: var(--ink); }
+  .santa-img { display: block; width: 100%; max-width: 320px; height: auto; margin-top: 16px; box-shadow: 0 12px 26px -16px rgba(0,0,0,.6); }
   .secret { margin: 14px 0 0; font-size: 0.85rem; color: var(--muted); }
   .flecks { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
   .fleck { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 2px; animation: fly 1s ease-out forwards; }
   @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
 
   .mine {
-    margin-top: 18px; color: #3b1a08; font-size: 0.9rem; text-align: center;
+    margin-top: 18px; color: #fbf5ea; font-size: 0.9rem; text-align: center;
   }
   .mine button { background: none; border: 0; color: var(--gold); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
   .banner {
     background: #fdf0c8; color: #6b5310; border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; margin-bottom: 16px;
   }
-  .loading { text-align: center; color: #3b1a08; padding: 40px 0; }
+  .loading { text-align: center; color: #fbf5ea; padding: 40px 0; }
   .dots::after { content: "…"; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 1em; text-align: left; overflow: hidden; vertical-align: bottom; }
   @keyframes dots { from { width: 0; } to { width: 1em; } }
-  footer { text-align: center; color: #5a2a0c; font-size: 0.8rem; margin-top: 34px; }
+  footer { text-align: center; color: #cfe0d8; font-size: 0.8rem; margin-top: 34px; }
   [hidden] { display: none !important; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -213,7 +208,6 @@
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
 <section class="hero">
   <img src="hero.jpg?v=4" alt="Secret Santa 2026">
   <a class="scroll" href="#start" aria-label="Scroll down">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
@@ -279,11 +273,27 @@
   <section id="vHome" hidden>
     <p class="hello" id="hello">Hi!</p>
 
+    <div class="block" id="bMsg" data-open="false" hidden>
+      <button class="block-head" type="button" aria-expanded="false" aria-controls="msgBody">
+        <span>
+          <p class="block-title">A message from your Santa</p>
+          <p class="block-sub">Tap to read</p>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="block-body" id="msgBody">
+        <div class="block-inner"><div class="block-pad">
+          <div class="santa-msg" id="msgText"></div>
+          <img class="santa-img" id="msgImg" alt="From your Santa" hidden>
+        </div></div>
+      </div>
+    </div>
+
     <div class="block" id="bLetter">
       <a class="block-head" id="openNote" href="note.html">
         <span>
-          <p class="block-title">2026 Theme</p>
-          <p class="block-sub">Em pampinchalo alochistunnava?</p>
+          <p class="block-title">ఏమి పంపించాలి ?</p>
+          <p class="block-sub">Theme of the year</p>
         </span>
         <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </a>
@@ -292,7 +302,7 @@
     <div class="block" id="bKid" data-open="false">
       <button class="block-head" aria-expanded="false" aria-controls="kidBody">
         <span>
-          <p class="block-title">Open your Chitti</p>
+          <p class="block-title">ఎవరికి పంపించాలి ?</p>
           <p class="block-sub" id="kidSub">Find out who you are gifting</p>
         </span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -312,11 +322,7 @@
               <p class="label">Your santa-kid is</p>
               <p class="kidname" id="kidName"></p>
               <img class="kid-img" id="kidImg" alt="" hidden>
-              <div class="ship">
-                <h3>Send their gift to</h3>
-                <address id="kidAddr"></address>
-                <p class="pending" id="kidPending" hidden>They haven't added their January address yet.</p>
-              </div>
+              <a class="btn sendbtn" id="sendGift" href="gift.html">Send your gift</a>
             </div>
           </div>
         </div></div>
@@ -326,7 +332,7 @@
     <div class="block" id="bAddr">
       <button class="block-head" id="editAddr" type="button">
         <span>
-          <p class="block-title">Pincode maalum?</p>
+          <p class="block-title">ఎక్కడికి పంపించాలి?</p>
           <p class="block-sub">Address cheppu, ee center aina courier chesta</p>
         </span>
         <svg class="chev" style="transform:rotate(-90deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -348,8 +354,8 @@ const CONFIG = {
 
 // Personal greetings, matched on first name (case-insensitive). Anyone not listed gets "Hi {name}".
 const GREETINGS = {
-  laasya: "Priyamaina Lassi",
-  manasa: "Priyamaina Manasa",
+  laasya: "ప్రియమైన Lassi",
+  manasa: "ప్రియమైన Manasa",
   anushka: "Nushkaluuuuuu",
   anusha: "Dear Penny/Anusha/Baaaa",
   neha: "Dear Neaaaaaaaa",
@@ -401,7 +407,9 @@ async function api(action, params = {}, body) {
 
 async function demoApi(action, params, body) {
   await new Promise(r => setTimeout(r, 350));
-  if (action === "me") return { ok: true, name: demoState.name, address: demoState.addressObj || null, kid: demoState.kid };
+  if (action === "me") return { ok: true, name: demoState.name, address: demoState.addressObj || null, kid: demoState.kid,
+    incoming: new URLSearchParams(location.search).get("incoming") ? { message: "I picked this because it kept me company through a lot of winters.\n\nHope it keeps you company too.", hasPhoto: false } : null };
+  if (action === "photo") return { ok: true, data: null };
   if (action === "save") { demoState.addressObj = body.address; return { ok: true }; }
   if (action === "link") return { ok: true };
   return { ok: false, error: "Unknown action" };
@@ -452,25 +460,26 @@ function renderHome() {
   if (me.kid) {
     $("kidName").textContent = me.kid.name;
     const kimg = $("kidImg"), kkey = first(me.kid.name).toLowerCase();
-    kimg.hidden = true;
-    kimg.onload = () => { kimg.hidden = false; };
-    kimg.onerror = () => { kimg.hidden = true; };
+    kimg.hidden = true; kimg.alt = me.kid.name;
+    $("kidName").hidden = false;                 // shown only if there's no photo
+    kimg.onload = () => { kimg.hidden = false; $("kidName").hidden = true; };
+    kimg.onerror = () => { kimg.hidden = true; $("kidName").hidden = false; };
     kimg.src = `people/${kkey}.jpg`;
-    const hasAddr = !!(me.kid.address && me.kid.address.trim());
-    $("kidAddr").textContent = hasAddr ? me.kid.address : "";
-    $("kidAddr").hidden = !hasAddr;
-    $("kidPending").hidden = hasAddr;
+    $("sendGift").hidden = false;
   } else {
     $("kidName").textContent = "Not drawn yet";
+    $("kidName").hidden = false;
     $("kidImg").hidden = true;
-    $("kidAddr").hidden = true;
-    $("kidPending").hidden = false;
-    $("kidPending").textContent = "Santa hasn't drawn names yet.";
+    $("sendGift").hidden = true;
   }
   let seen = false;
   try { seen = localStorage.getItem("ss_seen") === "1"; } catch (e) {}
   if (seen && me.kid) { saveKid(); setRevealed(false); $("kidSub").textContent = "You've unwrapped it. Tap to see again"; }
   $("openNote").href = "note.html" + location.search;
+  $("sendGift").href = "gift.html" + location.search;
+  const inc = me.incoming, bm = $("bMsg");
+  bm.hidden = !(inc && (inc.message || inc.hasPhoto));
+  if (!bm.hidden) { $("msgText").textContent = inc.message || ""; bm.dataset.photo = inc.hasPhoto ? "1" : ""; }
   show("vHome");
   if (location.hash === "#reveal") {
     const b = $("bKid");
@@ -485,6 +494,15 @@ function toggle(block) {
   block.querySelector(".block-head").setAttribute("aria-expanded", open);
 }
 $("bKid").querySelector(".block-head").addEventListener("click", () => toggle($("bKid")));
+$("bMsg").querySelector(".block-head").addEventListener("click", async () => {
+  const b = $("bMsg"); toggle(b);
+  if (b.dataset.open === "true" && b.dataset.photo === "1" && !$("msgImg").src) {
+    try {
+      const r = await api("photo", { t: token, which: "in" });
+      if (r.ok && r.data) { $("msgImg").src = "data:" + r.mime + ";base64," + r.data; $("msgImg").hidden = false; }
+    } catch (e) {}
+  }
+});
 
 // Remember the santa-kid on this device so the note page can show "Send your gift to X" even offline.
 function saveKid() { try { if (me && me.kid) localStorage.setItem("ss_kid", JSON.stringify(me.kid)); } catch (e) {} }
@@ -503,7 +521,7 @@ function setRevealed(animate) {
 $("gift").addEventListener("click", () => { if (!$("gift").classList.contains("open")) setRevealed(true); });
 
 function burst() {
-  const host = $("flecks"); const colors = ["#f6bd2e", "#d4570f", "#fbf5ea", "#9a3412"];
+  const host = $("flecks"); const colors = ["#f8e17c", "#2f7a72", "#fbf5ea", "#1d5a56"];
   for (let i = 0; i < 26; i++) {
     const f = document.createElement("span"); f.className = "fleck";
     const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90;
@@ -521,7 +539,7 @@ $("addrForm").addEventListener("submit", async (e) => {
   const missing = ["street", "city", "postal", "country"].filter(f => !a[f]);
   FIELDS.forEach(f => $(f).style.borderColor = "");
   if (missing.length) {
-    missing.forEach(f => $(f).style.borderColor = "var(--berry)");
+    missing.forEach(f => $(f).style.borderColor = "#b3261e");
     $("addrErr").textContent = "Please fill in the highlighted fields.";
     $(missing[0]).focus(); return;
   }
@@ -549,59 +567,6 @@ $("linkForm").addEventListener("submit", async (e) => {
   finally { btn.removeAttribute("aria-busy"); }
 });
 $("linkEmail").addEventListener("input", () => $("linkErr").textContent = "");
-
-/* Ginkgo leaves */
-(function leaves() {
-  const c = $("snow"), x = c.getContext("2d");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // Ginkgo: a wide, flat fan on a thin stem, with a small notch at the top.
-  const D = Math.PI / 180, R = 17, BY = 9;
-  const shape = new Path2D(), veins = new Path2D();
-  shape.moveTo(0, BY);
-  shape.arc(0, BY, R, 222 * D, 267 * D);
-  shape.lineTo(0, BY - 11);
-  shape.lineTo(Math.cos(273 * D) * R, BY + Math.sin(273 * D) * R);
-  shape.arc(0, BY, R, 273 * D, 318 * D);
-  shape.closePath();
-  for (let a = 228; a <= 312; a += 12) {
-    if (a > 264 && a < 276) continue;
-    veins.moveTo(0, BY); veins.lineTo(Math.cos(a * D) * (R - 2), BY + Math.sin(a * D) * (R - 2));
-  }
-  const stem = new Path2D(); stem.moveTo(0, BY); stem.lineTo(0, BY + 9);
-  const cols = ["#f6c62e", "#fbd84a", "#f0b429", "#ffe066"];
-  let w, h, ls = [];
-  const mk = (anywhere) => ({
-    x: Math.random() * w, y: anywhere ? Math.random() * h : -30,
-    sc: .7 + Math.random() * 1.1, vy: .5 + Math.random() * .8,
-    ph: Math.random() * 6.28, sw: .6 + Math.random() * 1.2,
-    a: Math.random() * 6.28, va: (Math.random() - .5) * .03,
-    flip: Math.random() * 6.28, vf: .02 + Math.random() * .03,
-    col: cols[(Math.random() * cols.length) | 0]
-  });
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(34, w * h / 26000));
-    ls = Array.from({ length: n }, () => mk(true));
-  }
-  function tick() {
-    x.clearRect(0, 0, w, h);
-    for (const l of ls) {
-      l.y += l.vy; l.ph += .012; l.a += l.va; l.flip += l.vf;
-      l.x += Math.sin(l.ph) * l.sw * .5;
-      if (l.y > h + 30) Object.assign(l, mk(false));
-      x.save();
-      x.translate(l.x, l.y); x.rotate(l.a + Math.sin(l.ph) * .5);
-      x.scale(l.sc * (0.35 + 0.65 * Math.abs(Math.cos(l.flip))), l.sc);
-      x.globalAlpha = .95; x.fillStyle = l.col; x.fill(shape);
-      x.lineCap = "round"; x.strokeStyle = "rgba(160,100,0,.4)"; x.lineWidth = .7; x.stroke(veins);
-      x.strokeStyle = "#c98f12"; x.lineWidth = 1.4; x.stroke(stem);
-      x.restore();
-    }
-    requestAnimationFrame(tick);
-  }
-  addEventListener("resize", size); size(); tick();
-})();
 
 load();
 </script>

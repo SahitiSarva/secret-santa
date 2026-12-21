@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 Theme · Secret Santa 2026</title>
+<title>ఏమి పంపించాలి ? · Secret Santa 2026</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f8686a">
+<meta name="theme-color" content="#183224">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Josefin+Sans:wght@400;600;700&family=Gurajada&display=swap" rel="stylesheet">
@@ -17,14 +17,23 @@
   }
   :root {
     --display: "Arcane Nine", "Josefin Sans", "Gurajada", Futura, "Trebuchet MS", sans-serif;
-    --pink: #f8686a; --paper: #fffaf1; --ink: #3b1a08; --muted: #5a2a0c; --line: rgba(59,26,8,.22);
-    --berry: #3b1a08; --berry-2: #5a2a0c; --deep: #3b1a08; --gold: #f6bd2e;
+    --pink: #1a4446; --paper: #fffaf1; --ink: #fbf5ea; --muted: #cfe0d8; --line: rgba(251,245,234,.25);
+    --berry: #f8e17c; --berry-2: #fbeea0; --deep: #f8e17c; --gold: #f8e17c;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--pink) linear-gradient(180deg, #f8686a 0%, #f55f5f 100%) fixed; color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+  body { background: #183224; color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; }
 
-  .topbar { position: sticky; top: 0; z-index: 5; background: rgba(248,104,106,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  /* Ginkgo side borders, shown when the screen is wide enough */
+  body::before, body::after {
+    content: ""; position: fixed; top: 0; bottom: 0; width: min(26vh, 19vw);
+    background: #183224 url("theme-right.jpg") right center / cover no-repeat; z-index: 0; display: none; pointer-events: none;
+  }
+  body::before { left: 0; transform: scaleX(-1); }
+  body::after { right: 0; }
+  @media (min-width: 1100px) { body::before, body::after { display: block; } }
+  article { position: relative; z-index: 1; }
+  .topbar { position: sticky; top: 0; z-index: 5; background: rgba(24,50,36,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .topbar-in { max-width: 680px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 22px 10px; display: flex; justify-content: space-between; align-items: center; }
   .back { color: var(--deep); text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: .02em; }
   .back:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -38,19 +47,19 @@
   .essay em { font-style: italic; }
   .essay a { color: var(--deep); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .essay a { text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
-  .essay a:hover { background: var(--gold); }
+  .essay a:hover { background: var(--gold); color: #163c3e; }
   .orn { text-align: center; color: var(--gold); letter-spacing: .6em; margin: 2.2em 0; font-size: 1.1rem; }
 
   .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 2em 0 2.2em; }
   .photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border-radius: 0; box-shadow: 0 10px 22px -14px rgba(0,0,0,.6); }
 
-  .end { margin-top: 3em; padding: 34px 22px 30px; border-radius: 22px; text-align: center; background: var(--gold); color: #3b1a08; box-shadow: 0 18px 36px -22px rgba(0,0,0,.6); }
+  .end { margin-top: 3em; padding: 34px 22px 30px; border-radius: 22px; text-align: center; background: var(--gold); color: #163c3e; box-shadow: 0 18px 36px -22px rgba(0,0,0,.6); }
   .end h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; line-height: 1.2; }
   .end p { margin: 0 0 18px; font-size: 1rem; }
-  .btn { display: inline-block; padding: 15px 28px; border-radius: 14px; background: #f8686a; color: #3b1a08; font: inherit; font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 12px 24px -14px rgba(0,0,0,.6); transition: transform .1s; }
+  .btn { display: inline-block; padding: 15px 28px; border-radius: 14px; background: #1a4446; color: #fbf5ea; font: inherit; font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 12px 24px -14px rgba(0,0,0,.6); transition: transform .1s; }
   .btn:hover { transform: translateY(-1px); }
   .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  address { font-style: normal; white-space: pre-line; background: #fffaf1; color: var(--ink); border-radius: 14px; padding: 16px 18px; text-align: left; line-height: 1.55; display: inline-block; max-width: 100%; }
+  address { font-style: normal; white-space: pre-line; background: #fffaf1; color: #2b2a26; border-radius: 14px; padding: 16px 18px; text-align: left; line-height: 1.55; display: inline-block; max-width: 100%; }
   .loading { opacity: .6; }
   .banner { background: #fdf0c8; color: #6b5310; font-size: .85rem; padding: 8px 14px; text-align: center; font-family: Inter, system-ui, sans-serif; }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
@@ -64,7 +73,7 @@
 </div></div>
 
 <article>
-  <p class="kicker">2026 Theme</p>
+  <p class="kicker">ఏమి పంపించాలి ?</p>
   <h1 id="title"></h1>
   <div class="essay" id="essay"></div>
 
@@ -176,10 +185,7 @@ function revealCta() {
   if (!kid) { try { kid = JSON.parse(localStorage.getItem("ss_kid")); } catch (e) {} }
   if (!kid || !kid.name) { revealCta(); return; }
   const E = $("end"); E.innerHTML = "";
-  const h = document.createElement("h2"); h.textContent = "Send your gift to " + kid.name; E.appendChild(h);
-  const addr = kid.address && kid.address.trim();
-  if (addr) { const ad = document.createElement("address"); ad.textContent = kid.address; E.appendChild(ad); }
-  else { const p = document.createElement("p"); p.textContent = "They haven't added their January address yet."; E.appendChild(p); }
+  const h = document.createElement("a"); h.className = "btn"; h.href = "gift.html" + Q; h.textContent = "Send your gift to " + kid.name; E.appendChild(h);
 })();
 </script>
 </body>
