@@ -439,8 +439,7 @@ async function load() {
       return;
     }
     me = res;
-    if (!me.address || !me.address.street) openAddress(false);
-    else renderHome();
+    renderHome();
   } catch (e) {
     $("vLoading").innerHTML = "Couldn't reach Santa's workshop. Refresh to try again.";
   }
